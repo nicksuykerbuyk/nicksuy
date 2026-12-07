@@ -25,17 +25,13 @@ export const site = {
     person: 'Nick Suykerbuyk',
     email: 'info@nicksuy.be',
     phone: '',
-    /** Adres zoals op de contactpagina (met link naar Google Maps) */
     address: {
-      street: "Over d'Aa 127",
+      street: 'Kapelstraat 99',
       postalCode: '2910',
       city: 'Essen',
       country: 'BE',
     },
-    mapsUrl:
-      'https://www.google.be/maps/place/Nick+Suy+Webdesign/@51.4665999,4.4909891,18z/data=!4m6!3m5!1s0x47c4107c53de9f9f:0x4812cc509a31ddb9!8m2!3d51.4669589!4d4.4902569!16s%2Fg%2F11f2y4k258?entry=ttu',
-    /** Adres zoals in de footer van de oude site (wijkt af van de contactpagina) */
-    footerAddress: 'Kapelstraat 99, Essen',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kapelstraat+99%2C+2910+Essen',
     vat: '',
   },
 

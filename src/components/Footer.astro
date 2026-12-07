@@ -9,7 +9,7 @@ const { contact, socials } = site;
 const year = new Date().getFullYear();
 
 const contactLinks = [
-  { icon: 'ti-location-pin', label: contact.footerAddress, href: contact.mapsUrl, external: true },
+  { icon: 'ti-location-pin', label: `${contact.address.street}, ${contact.address.city}`, href: contact.mapsUrl, external: true },
   { icon: 'la-envelope', label: contact.email, href: `mailto:${contact.email}` },
   ...(socials.instagram ? [{ icon: 'la-instagram', label: 'Instagram', href: socials.instagram, external: true }] : []),
   ...(socials.facebook ? [{ icon: 'la-facebook-f', label: 'Facebook', href: socials.facebook, external: true }] : []),

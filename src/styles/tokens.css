@@ -20,6 +20,9 @@
   /* Footer: iets donkerder grijs dan vroeger (#7a7a7a), zodat witte tekst goed leesbaar is */
   --color-footer: #6b6b6b;
   --color-star: #f6bb06;
+  /* Blauwe knop naar Billie Branding (zoals op de oude site) */
+  --color-blue: #4a7fe5;
+  --color-blue-contrast: #ffffff;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
