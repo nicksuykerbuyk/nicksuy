@@ -46,8 +46,8 @@ const { eyebrow, title, image, imageAlt, button } = Astro.props;
   .hero h1 { font-size: var(--text-hero); line-height: 1.15; margin-top: var(--space-s); text-wrap: pretty; }
   .hero__eyebrow { font-weight: 600; }
   .hero__intro { margin-top: var(--space-l); padding-right: var(--space-l); }
-  .hero__intro :global(a) { color: var(--color-primary); text-decoration: none; }
-  .hero__intro :global(a:hover) { text-decoration: underline; }
+  .hero__intro :global(p a) { color: var(--color-primary); text-decoration: none; }
+  .hero__intro :global(p a:hover) { text-decoration: underline; opacity: 1; }
   .hero__actions { margin-top: var(--space-l); }
   /* De illustraties hebben een witte achtergrond: zo vallen ze weg tegen het verloop */
   .hero__aside :global(.hero__image) { width: 100%; height: auto; mix-blend-mode: multiply; }
