@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import FeatureCards from '../components/sections/FeatureCards.astro';
+import FeatureSplit from '../components/sections/FeatureSplit.astro';
+import IconGrid from '../components/sections/IconGrid.astro';
+import IconList from '../components/sections/IconList.astro';
+import PortfolioTeaser from '../components/sections/PortfolioTeaser.astro';
+import Icon from '../components/Icon.astro';
+import { upload } from '../lib/images';
+import { site } from '../site.config';
+import { SEO } from '../data/seo';
+
+const designer = `<a href="${site.designer.url}" target="_blank" rel="noopener">${site.designer.name}</a>`;
+---
+
+<BaseLayout fullTitle={SEO.webdesign.title} description={SEO.webdesign.description}>
+  <Hero
+    eyebrow="Nick Suy <strong>Webdesign</strong>"
+    title="Een nieuwe website op maat van uw bedrijf"
+    image={upload('2022/11/Een-nieuwe-website-op-maat-van-uw-bedrijf-door-Nick-Suy-Webdesign.png')}
+    imageAlt="Een nieuwe website op maat van uw bedrijf door Nick Suy Webdesign"
+  >
+    <p>We bespreken samen aan welke eisen uw nieuwe website moet voldoen. Op deze pagina vind je een aantal opties en mogelijkheden.</p>
+  </Hero>
+
+  <FeatureSplit
+    imageFirst
+    image={upload('2022/11/Nick-Suy-Webdesign-bouwt-een-snelle-en-professionele-website.png')}
+    imageAlt="Nick Suy Webdesign bouwt een snelle en professionele website"
+  >
+    <h2>Professioneel, duidelijk, snel</h2>
+    <IconList
+      items={[
+        { icon: 'la-flag', html: 'Uw website is het uithangbord van uw bedrijf of vereniging. Maak een goede eerste indruk bij uw bezoekers dankzij een professionele site.' },
+        { icon: 'la-telegram-plane', html: 'Geen onoverzichtelijke website met onduidelijke structuur: ik maak een website waar de bezoeker meteen de informatie vindt die hij zoekt.' },
+        { icon: 'ti-dashboard', html: 'Door razendsnelle hosting, geoptimaliseerde plugins en moderne caching systemen, scoort uw website fantastisch op vlak van snelheid!' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <FeatureSplit
+    image={upload('2022/11/Zoekmachine-optimalisatie-of-SEO-door-Nick-Suy-Webdesign.png')}
+    imageAlt="Zoekmachine-optimalisatie of SEO door Nick Suy Webdesign"
+  >
+    <h2>Geoptimaliseerd voor zoekmachines</h2>
+    <p>Er is geen garantie om bovenaan de lijsten in Google te staan. Maar we kunnen de kans wel zeer groot maken.</p>
+    <IconGrid
+      items={[
+        { icon: 'la-cog-solid', text: 'De basis van uw website wordt standaard met de juiste structuur gebouwd.' },
+        { icon: 'la-comment-solid', text: 'Content is king: we analyseren de teksten om uw gewenste doelpubliek te bereiken.' },
+        { icon: 'la-image-solid', text: "Zoekmachines kijken naar foto's: uw afbeeldingen worden geoptimaliseerd met de juiste trefwoorden." },
+        { icon: 'ti-stats-up', text: 'Zorg voor langdurig meer websitebezoeken en meer klanten. Opvolgen doe je via Google Analytics.' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <FeatureSplit
+    imageFirst
+    image={upload('2022/11/Een-leesbare-responsieve-website-laten-maken-bij-Nick-Suy-Webdesign.png')}
+    imageAlt="Een leesbare responsieve website laten maken bij Nick Suy Webdesign"
+  >
+    <h2>Leesbaar op elk toestel</h2>
+    <IconGrid
+      columns={1}
+      items={[
+        { icon: 'la-desktop-solid', text: 'Het is tegenwoordig een must dat uw website leesbaar is op alle schermformaten. Niet alleen bezoekers, maar ook zoekmachines rekenen hierop.' },
+        { icon: 'la-laptop-solid', text: 'Elke website die ik bouw is standaard geoptimaliseerd voor desktop computer, laptop, tablet en smartphone. Zonder meerprijs.' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <FeatureSplit image={upload('2022/11/Wordpress-CMS-bij-Nick-Suy-Webdesign.png')} imageAlt="WordPress CMS bij Nick Suy Webdesign">
+    <h2>Handig CMS</h2>
+    <IconList
+      items={[
+        { icon: 'la-wordpress-simple', html: 'Ik werk bijna tien jaar met WordPress. Dit is wereldwijd het meest gebruikte systeem om websites mee te maken.' },
+        { icon: 'la-sliders-h-solid', html: "Het grote voordeel aan WordPress is dat het enorm gebruiksvriendelijk is. U kunt zonder enige technische kennis zelf foto's en afbeeldingen aanpassen." },
+        { icon: 'la-shapes-solid', html: "Daarnaast gebruik ik gespecialiseerde thema's en plugins, waardoor de mogelijkheden binnen WordPress eindeloos zijn." },
+      ]}
+    />
+  </FeatureSplit>
+
+  <section class="section section--soft">
+    <div class="container">
+      <FeatureCards
+        cards={[
+          {
+            icon: 'la-sketch',
+            title: 'Persoonlijke aanpak',
+            text: 'Geen gladde verkopers met mooie praatjes. Ik kom persoonlijk bij u langs en hou gedurende het hele proces contact met u. Dat kan via e-mail, whatsapp, Instagram, …',
+            link: { label: 'Contact', href: '/contact/' },
+          },
+          {
+            icon: 'la-coffee-solid',
+            title: 'Vrijblijvende afspraak en offerte',
+            text: 'Met een koffietje erbij bespreken we uw noden en wensen.',
+            link: { label: 'Contact', href: '/contact/' },
+          },
+          {
+            icon: 'la-at-solid',
+            title: 'Gratis en professioneel e-mailadres',
+            text: 'Je professioneel@e-mailadres.be en configuratie zit bij de prijs inbegrepen.',
+            link: { label: 'Contact', href: '/contact/' },
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <FeatureSplit
+    imageFirst
+    image={upload('2022/11/Veel-opties-en-extensies-mogelijk-bij-Nick-Suy-Webdesign.png')}
+    imageAlt="Veel opties en extensies mogelijk bij Nick Suy Webdesign"
+  >
+    <h2>Onbeperkt uitbreidbaar</h2>
+    <IconGrid
+      items={[
+        { icon: 'la-shopping-cart-solid', title: 'Webshop', text: 'Met de extensie WooCommerce beheer je een professionele webshop met uitbreidingen.' },
+        { icon: 'la-envelope-open-solid', title: 'Nieuwsbrief', text: 'Het verzenden van nieuwsbrieven onderhoudt het contact met klanten en stimuleert de verkoop.' },
+        { icon: 'la-calendar-check', title: 'Reserveringen', text: 'Een ingebouwd reservering systeem of boeking systeem maakt opvolging eenvoudiger.' },
+        { icon: 'ti-list', title: 'Geboortelijst', text: 'Een mooi voorbeeld van één van de vele opties is een geboortelijst binnen uw webshop.' },
+      ]}
+    />
+    <p class="more"><a class="link-arrow" href="/realisaties/">Bekijk voorbeelden<Icon name="ti-arrow-right" /></a></p>
+  </FeatureSplit>
+
+  <FeatureSplit
+    image={upload('2022/11/Logo-of-grafisch-design-laten-ontwerpen-bij-Nick-Suy-Webdesign.png')}
+    imageAlt="Logo of grafisch design laten ontwerpen bij Nick Suy Webdesign"
+  >
+    <h2>Grafisch design</h2>
+    <IconList
+      items={[
+        { icon: 'la-gem-solid', html: 'Het grafische aspect van een website is minstens even belangrijk als de webdesign en kan uw website helemaal "af" maken.' },
+        { icon: 'la-pen-fancy-solid', html: `Ik werk samen met grafisch designer ${designer} om uw pagina's te voorzien van een logo, favicon, illustraties en designs, of een volledig nieuwe huisstijl.` },
+        { icon: 'la-readme', html: 'Bovendien zorgen wij voor al uw offline reclame en drukwerk. Denk aan een visitekaartje, flyers, folders, stickers, magazines, …' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <PortfolioTeaser />
+</BaseLayout>
+
+<style>
+  .more { margin-top: var(--space-m); }
+</style>

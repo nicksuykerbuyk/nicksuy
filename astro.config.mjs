@@ -34,18 +34,26 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
+      // Zelfde lettertypes als de oude site: Public Sans voor tekst, Jost voor titels
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Public Sans',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
+          { weight: '100 900', style: 'normal', src: ['./node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2'] },
+          { weight: '100 900', style: 'italic', src: ['./node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-italic.woff2'] },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Jost',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          { weight: '100 900', style: 'normal', src: ['./node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2'] },
         ],
       },
     },

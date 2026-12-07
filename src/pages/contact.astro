@@ -1,0 +1,84 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import FeatureCards from '../components/sections/FeatureCards.astro';
+import IconTile from '../components/IconTile.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import { upload } from '../lib/images';
+import { site } from '../site.config';
+import { SEO } from '../data/seo';
+
+const { contact } = site;
+---
+
+<BaseLayout fullTitle={SEO.contact.title} description={SEO.contact.description}>
+  <Hero eyebrow="Vraag, afspraak of offerte" title="Neem contact op">
+    <ContactForm />
+    <Picture
+      slot="aside"
+      src={upload('2022/11/Neem-contact-op-met-Nick-Suy-Webdesign.png')}
+      formats={['avif', 'webp']}
+      widths={[480, 760, 1100]}
+      sizes="(max-width: 860px) 100vw, 560px"
+      alt="Neem contact op met Nick Suy Webdesign"
+      class="hero__image contact-image"
+    />
+  </Hero>
+
+  <section class="section section--soft contact-details">
+    <div class="container contact-details__grid">
+      <p class="contact-line">
+        <IconTile name="la-map-marker-solid" />
+        <a href={contact.mapsUrl} target="_blank" rel="noopener">
+          {contact.address.street}<br />{contact.address.postalCode} {contact.address.city}, België
+        </a>
+      </p>
+      <p class="contact-line">
+        <IconTile name="la-envelope" />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <section class="section section--soft">
+    <div class="container">
+      <FeatureCards
+        dark={2}
+        cards={[
+          {
+            icon: 'la-monument-solid',
+            title: 'Op maat van uw bedrijf of vereniging',
+            text: 'We denken samen na over de beste oplossing voor uw noden of wensen.',
+            link: { label: 'Lees meer', href: '/webdesign/' },
+          },
+          {
+            icon: 'ti-medall',
+            title: 'Webdesign & Grafisch Design',
+            text: 'We werken aan een totaaloplossing voor uw online aanwezigheid.',
+            link: { label: 'Lees meer', href: '/webdesign/' },
+          },
+          {
+            icon: 'la-sketch',
+            title: 'Een snelle en intuïtieve website',
+            text: 'Ik zorg ervoor dat bezoekers en klanten razendsnel surfen op uw website. Door de intuïtieve opmaak van de site vindt de bezoeker gevoelsmatig zijn weg.',
+            link: { label: 'Lees meer', href: '/webdesign/' },
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(.contact-image) { align-self: start; }
+  .contact-details { padding-block: var(--space-xl); }
+  .contact-details__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); }
+  .contact-line { display: flex; align-items: center; gap: var(--space-m); }
+  .contact-line a { color: var(--color-text); }
+  .contact-line a:hover { color: var(--color-heading); text-decoration: underline; opacity: 1; }
+  @media (max-width: 700px) { .contact-details__grid { grid-template-columns: 1fr; } }
+</style>

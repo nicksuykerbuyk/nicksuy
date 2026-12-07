@@ -1,0 +1,16 @@
+---
+/** Titel links, korte intro rechts. */
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<div class="split-intro">
+  <h2 set:html={title} />
+  <div class="split-intro__text"><slot /></div>
+</div>
+
+<style>
+  .split-intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); align-items: start; }
+  .split-intro__text { padding-top: var(--space-s); }
+  @media (max-width: 860px) { .split-intro { grid-template-columns: 1fr; gap: var(--space-s); } .split-intro__text { padding-top: 0; } }
+</style>

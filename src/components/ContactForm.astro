@@ -1,6 +1,6 @@
 ---
 /**
- * Contactformulier: Turnstile tegen spam, verzending via /api/contact (Brevo).
+ * Contactformulier: Turnstile tegen spam, verzending via /api/contact (SMTP of Brevo).
  * Werkt ook zonder JavaScript (gewone POST, daarna doorverwijzing naar /bedankt).
  */
 import { site } from '../site.config';
@@ -11,10 +11,10 @@ interface Props {
   showPhone?: boolean;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const { subject = 'Nieuwe aanvraag via de website', showPhone = false } = Astro.props;
 ---
 
-<form class="contact-form" method="post" action="/api/contact" novalidate>
+<form class="contact-form" method="post" action="/api/contact" novalidate data-email={site.contact.email}>
   <input type="hidden" name="subject" value={subject} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
 
@@ -42,7 +42,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
   )}
 
   <label>
-    <span>Bericht *</span>
+    <span>Uw bericht *</span>
     <textarea name="message" rows="6" required maxlength="5000"></textarea>
   </label>
 
@@ -53,7 +53,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
 
   <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
 
-  <button type="submit" class="btn btn--primary">Verstuur</button>
+  <button type="submit" class="btn btn--primary">Verzenden</button>
   <p class="contact-form__status" role="status" aria-live="polite"></p>
 </form>
 
@@ -91,10 +91,10 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = 'Bericht verzonden! Ik neem snel contact met u op.';
         status.classList.add('is-success');
       } catch (err) {
-        status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';
+        status.textContent = (err as Error).message + ' Probeer het opnieuw of mail rechtstreeks naar ' + form.dataset.email + '.';
         status.classList.add('is-error');
       } finally {
         button.disabled = false;
@@ -114,7 +114,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
     padding: 0.75em 1em;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
-    background: var(--color-bg);
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
     font-weight: 400;
   }
   .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: transparent; }

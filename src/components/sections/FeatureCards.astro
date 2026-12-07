@@ -1,0 +1,60 @@
+---
+/** Drie afgeronde kaarten met icoon, titel, tekst en "Lees meer"-link. De eerste is donker. */
+import Icon from '../Icon.astro';
+import IconTile from '../IconTile.astro';
+
+export interface Card {
+  icon: string;
+  title: string;
+  text: string;
+  link: { label: string; href: string };
+}
+
+interface Props {
+  cards: Card[];
+  /** Welke kaart donker is (standaard de eerste) */
+  dark?: number;
+}
+const { cards, dark = 0 } = Astro.props;
+---
+
+<div class="cards">
+  {cards.map((card, i) => (
+    <article class:list={['card', { 'card--dark': i === dark }]}>
+      <IconTile name={card.icon} size="xl" inverted={i === dark} />
+      <h3>{card.title}</h3>
+      <p>{card.text}</p>
+      <a class="link-arrow" href={card.link.href}>{card.link.label}<Icon name="ti-arrow-right" /></a>
+    </article>
+  ))}
+</div>
+
+<style>
+  .cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); align-items: end;
+    margin-top: var(--space-xl);
+  }
+  .card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-s);
+    height: calc(100% - var(--space-l));
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .card--dark {
+    height: 100%;
+    padding-top: var(--space-l);
+    border-color: transparent;
+    background: var(--gradient-dark); color: var(--color-primary-contrast);
+    box-shadow: var(--shadow-card);
+  }
+  .card h3 { margin-top: var(--space-s); font-size: var(--text-l); text-transform: uppercase; letter-spacing: 0.06em; }
+  .card--dark h3 { color: inherit; }
+  .card p { font-size: var(--text-m); flex: 1; }
+  .card .link-arrow { margin-top: var(--space-s); }
+
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: 1fr; gap: var(--space-l); max-width: 30rem; }
+    .card, .card--dark { height: auto; }
+  }
+</style>

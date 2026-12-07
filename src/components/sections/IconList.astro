@@ -1,0 +1,23 @@
+---
+/** Lijst met icoon links en tekst rechts. */
+import IconTile from '../IconTile.astro';
+
+interface Props { items: { icon: string; html: string }[] }
+const { items } = Astro.props;
+---
+
+<ul class="icon-list">
+  {items.map((item) => (
+    <li>
+      <IconTile name={item.icon} />
+      <p set:html={item.html} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .icon-list { list-style: none; padding: 0; display: grid; gap: var(--space-m); }
+  .icon-list li { display: grid; grid-template-columns: 25% 1fr; align-items: start; }
+  .icon-list :global(.icon-tile) { margin-top: 0.2rem; }
+  @media (max-width: 560px) { .icon-list li { grid-template-columns: auto 1fr; gap: var(--space-m); } }
+</style>

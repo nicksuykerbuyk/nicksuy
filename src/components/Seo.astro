@@ -6,13 +6,17 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** Volledige titel zonder " | sitenaam" erachter (zoals de oude Yoast-titels) */
+  fullTitle?: string;
   /** Extra structured data (JSON-LD) voor deze pagina */
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = site.description, image = site.ogImage, noindex = false, schema } = Astro.props;
+const { title, description = site.description, image = site.ogImage, schema } = Astro.props;
+// Zolang de site niet live staat (enkel workers.dev) mag niets geïndexeerd worden
+const noindex = Astro.props.noindex || !site.live;
 
-const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : site.name);
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
 

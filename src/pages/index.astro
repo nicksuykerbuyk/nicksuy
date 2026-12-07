@@ -1,20 +1,154 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Hero from '../components/sections/Hero.astro';
+import Callout from '../components/sections/Callout.astro';
+import SplitIntro from '../components/sections/SplitIntro.astro';
+import FeatureCards from '../components/sections/FeatureCards.astro';
+import FeatureSplit from '../components/sections/FeatureSplit.astro';
+import IconGrid from '../components/sections/IconGrid.astro';
+import IconList from '../components/sections/IconList.astro';
+import PortfolioTeaser from '../components/sections/PortfolioTeaser.astro';
+import Icon from '../components/Icon.astro';
+import { upload } from '../lib/images';
+import { site } from '../site.config';
+import { SEO } from '../data/seo';
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout fullTitle={SEO.home.title} description={SEO.home.description}>
+  <Hero
+    eyebrow="Uw website laten maken"
+    title="Creatieve webdesign voor een website op maat"
+    image={upload('2022/11/Creatieve-webdesign-voor-een-website-op-maat-bij-Nick-Suy-Webdesign.png')}
+    imageAlt="Creatieve webdesign voor een website op maat bij Nick Suy Webdesign"
+    button={{ label: 'Maak een afspraak', href: '/contact/' }}
+  >
+    <p>
+      Nick Suy Webdesign bouwt voor u een snelle en responsieve website op maat, aangevuld met een prachtig grafisch pakket. Onze naam is
+      veranderd naar Billie Branding. <a href={site.billieBranding} target="_blank" rel="noopener">Bezoek snel onze nieuwe website!</a>
+    </p>
+  </Hero>
+
+  <Callout title="Nick Suy Webdesign wordt Billie Branding!" button={{ label: 'Billie Branding', href: site.billieBranding }}>
+    <p>
+      Sinds 2023 heb ik met mijn vrouw een nieuw bedrijf opgestart: Billie Branding. We combineren mijn technische kennis met haar
+      creativiteit om mooie en functionele websites en ontwerpen te bouwen. Neem een kijkje op de website van Billie Branding!
+    </p>
+  </Callout>
+
+  <section class="section section--soft">
+    <div class="container">
+      <SplitIntro title="Meer klanten, leads,<br>of bestellingen?">
+        <p>
+          Ik maak vooral websites voor kleine en middelgrote zelfstandigen, bedrijven, verenigingen, hobbyisten, evenementen, … Bekijk
+          hieronder hoe ik u verder kan helpen.
+        </p>
+      </SplitIntro>
+      <FeatureCards
+        cards={[
+          {
+            icon: 'la-sketch',
+            title: 'Een snelle en intuïtieve website',
+            text: 'Ik zorg ervoor dat bezoekers en klanten razendsnel surfen op uw website. Door de intuïtieve opmaak van de site vindt de bezoeker gevoelsmatig zijn weg.',
+            link: { label: 'Lees meer', href: '/webdesign/' },
+          },
+          {
+            icon: 'ti-medall',
+            title: 'Webdesign op maat van uw bedrijf',
+            text: 'We denken samen na over de beste oplossing voor uw noden of wensen.',
+            link: { label: 'Lees meer', href: '/webdesign/' },
+          },
+          {
+            icon: 'ti-panel',
+            title: 'Makkelijk door u aan te passen',
+            text: 'In WordPress pas je eenvoudig zelf teksten en afbeeldingen aan.',
+            link: { label: 'Lees meer', href: '/webdesign/' },
+          },
+        ]}
+      />
     </div>
   </section>
 
-  <ContactBlock />
+  <FeatureSplit
+    background="corner"
+    image={upload('2022/11/Een-responsieve-website-laten-maken-bij-Nick-Suy-Webdesign-1.png')}
+    imageAlt="Een responsieve website laten maken bij Nick Suy Webdesign"
+  >
+    <h2>Een responsieve website</h2>
+    <p>
+      Tegenwoordig is het een must dat je website goed leesbaar is op alle apparaten. Mijn websites werken standaard perfect op computer,
+      tablet en smartphone.
+    </p>
+    <IconGrid
+      items={[
+        { icon: 'ti-flag', text: 'Laat de gebruiker uw website bezoeken in elk formaat, en mis geen potentiële klanten.' },
+        { icon: 'ti-stats-up', text: 'Niet alleen de bezoeker, maar ook zoekmachines worden hier gelukkig van.' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <FeatureSplit
+    imageFirst
+    image={upload('2022/11/Nick-Suy-Webdesign-bouwt-voor-u-een-intuitieve-en-duidelijke-website.png')}
+    imageAlt="Nick Suy Webdesign bouwt voor u een intuïtieve en duidelijke website"
+  >
+    <h2>Intuïtief en duidelijk</h2>
+    <IconList
+      items={[
+        { icon: 'ti-search', html: 'Niemand wordt blij wanneer je lang moet zoeken naar de juiste informatie of het contactformulier op een onoverzichtelijke site.' },
+        { icon: 'ti-timer', html: 'Ik bouw websites op een intuïtieve manier, waardoor bezoekers snel vinden waar ze naar op zoek zijn.' },
+        { icon: 'ti-dashboard', html: 'Dit verhoogt niet alleen de tevredenheid van de bezoeker, maar ook de kans dat deze effectief overgaat tot een lead of potentiële klant.' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <FeatureSplit image={upload('2022/11/Grafisch-Design-bij-Nick-Suy-Webdesign.png')} imageAlt="Grafisch design bij Nick Suy Webdesign">
+    <h2>Een mooi grafisch pakket</h2>
+    <IconGrid
+      heading="h3"
+      items={[
+        {
+          icon: 'la-pen-fancy-solid',
+          title: 'Grafisch Design',
+          text: 'Naast webdesign maken een prachtig kleurenpalet, logo, lettertypes en afbeeldingen uw website helemaal af.',
+        },
+        {
+          icon: 'la-crown-solid',
+          title: 'Branding / huisstijl',
+          text: 'We geven uw online en offline huisstijl een make-over met visitekaartjes, flyers, stickers en ander drukwerk.',
+        },
+      ]}
+    />
+    <p class="small-note">
+      In samenwerking met <a href={site.designer.url} target="_blank" rel="noopener">{site.designer.name} - Grafisch Design</a>
+    </p>
+  </FeatureSplit>
+
+  <FeatureSplit
+    imageFirst
+    image={upload('2022/11/Een-leesbare-responsieve-website-laten-maken-bij-Nick-Suy-Webdesign.png')}
+    imageAlt="Een leesbare responsieve website laten maken bij Nick Suy Webdesign"
+  >
+    <h2>Nul euro opstartkost</h2>
+    <IconGrid
+      columns={1}
+      items={[
+        {
+          icon: 'la-desktop-solid',
+          text: 'U kan er ook voor kiezen om bij ons een website te laten maken zonder instapkosten. Voor een lage, maandelijkse betaling krijgt u een prachtige website, waarbij alle kosten zijn inbegrepen. De opstartkost bedraagt nul euro.',
+        },
+        {
+          icon: 'la-laptop-solid',
+          text: 'Een website via een vaste, maandelijkse betaling is vooral interessant voor startende zelfstandigen, en bedrijven die wat meer zekerheid willen. Ook het feit dat u nooit meer hoeft te betalen voor veranderingen dankzij de gratis aanpassingen die zijn inbegrepen, is een voordeel.',
+        },
+      ]}
+    />
+    <p class="button-row"><a class="btn btn--primary" href="/all-in/">Website leasen<Icon name="ti-arrow-right" /></a></p>
+  </FeatureSplit>
+
+  <PortfolioTeaser />
 </BaseLayout>
+
+<style>
+  .small-note { margin-top: var(--space-s); }
+  .button-row { margin-top: var(--space-l); }
+</style>

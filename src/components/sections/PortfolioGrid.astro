@@ -1,0 +1,59 @@
+---
+/** Raster met realisaties: schermafbeelding + naam, linkt naar de detailpagina. */
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  items: CollectionEntry<'realisaties'>[];
+  columns?: 2 | 3 | 4;
+  /** Eerste foto's meteen laden (bovenaan de pagina) */
+  eager?: boolean;
+}
+
+const { items, columns = 3, eager = false } = Astro.props;
+const sizes = columns === 4 ? '(max-width: 560px) 100vw, (max-width: 960px) 50vw, 270px' : '(max-width: 560px) 100vw, (max-width: 960px) 50vw, 360px';
+---
+
+<ul class:list={['portfolio-grid', `portfolio-grid--${columns}`]}>
+  {items.map((item, i) => (
+    <li>
+      <a href={`/portfolio/${item.id}/`} class="portfolio-grid__link">
+        <Picture
+          src={item.data.cover}
+          formats={['avif', 'webp']}
+          widths={[300, 480, 720]}
+          sizes={sizes}
+          alt={item.data.coverAlt}
+          loading={eager && i < columns ? 'eager' : 'lazy'}
+          class="portfolio-grid__image"
+        />
+        <h3>{item.data.title}</h3>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .portfolio-grid { list-style: none; padding: 0; display: grid; gap: var(--space-l) var(--space-s); }
+  .portfolio-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .portfolio-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .portfolio-grid__link { display: grid; gap: var(--space-m); color: var(--color-heading); }
+  .portfolio-grid__link:hover { opacity: 1; }
+  .portfolio-grid__image {
+    width: 100%; height: auto; aspect-ratio: 909 / 800; object-fit: cover;
+    background: var(--color-primary);
+    box-shadow: var(--shadow-photo);
+    transition: transform 0.3s;
+  }
+  .portfolio-grid__link:hover .portfolio-grid__image { transform: translateY(-4px); }
+  .portfolio-grid h3 { font-size: var(--text-l); text-transform: uppercase; letter-spacing: 0.06em; }
+  .portfolio-grid--4 h3 { font-size: var(--text-m); }
+
+  @media (max-width: 960px) {
+    .portfolio-grid--3, .portfolio-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .portfolio-grid--2, .portfolio-grid--3, .portfolio-grid--4 { grid-template-columns: 1fr; }
+  }
+</style>

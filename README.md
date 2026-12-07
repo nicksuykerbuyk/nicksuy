@@ -1,4 +1,20 @@
-# Billie Branding – Astro starter
+# nicksuy.be – Nick Suy Webdesign
+
+Statische versie van de oude WordPress-site nicksuy.be (Themify Ultra), gebouwd op de Billie Branding Astro-starter.
+Zelfde pagina's, adressen, teksten, illustraties en ontwerp; enkel technische en visuele foutjes rechtgezet.
+
+- **Pagina's:** Home, Webdesign, Realisaties, Contact, All-in, Website laten maken in Essen / Kalmthout (`src/pages/`).
+- **Realisaties:** 41 projecten in `src/content/realisaties/` (overgenomen van /portfolio/), detailpagina `src/pages/portfolio/[slug].astro`.
+- **Foto's:** `src/assets/uploads/` met dezelfde mappen als `wp-content/uploads`; opzoeken met `upload('2022/11/bestand.png')` uit `src/lib/images.ts`.
+- **Iconen:** `src/data/icons.json` (Themify Icons en Line Awesome, zoals vroeger), tonen met `<Icon name="ti-…" />` of `<Icon name="la-…" />`.
+- **Paginatitels en omschrijvingen:** `src/data/seo.ts` (overgenomen van Yoast).
+- **Google-reviews** op de contactpagina: `src/data/reviews.json` (vaste kopie van de Trustindex-widget).
+- **Favicon:** `public/favicon.png` en `public/apple-touch-icon.png` (gemaakt uit het mini-logo van de oude site).
+- **Nog te doen vóór de livegang:** mailserver in `site.form.smtp`, Secrets `SMTP_PASSWORD` en `TURNSTILE_SECRET_KEY`, echte Turnstile-sleutel, `live: true` en het domein bij `routes` in `wrangler.jsonc`.
+
+---
+
+## Over de starter
 
 Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-en-klare site**: zoals bij de Bricks blueprint zitten hier alleen header, footer, enkele standaardsecties en de techniek in. De homepage en de andere pagina's bouwen we per klant zelf.
 

@@ -1,59 +1,191 @@
 ---
+import { Picture } from 'astro:assets';
 import { site } from '../site.config';
+import { logos } from '../lib/logos';
+import Icon from './Icon.astro';
+import { upload } from '../lib/images';
 
 const { contact, socials } = site;
 const year = new Date().getFullYear();
-const socialLinks = Object.entries(socials).filter(([, url]) => url);
-const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
+
+const contactLinks = [
+  { icon: 'ti-location-pin', label: contact.footerAddress, href: contact.mapsUrl, external: true },
+  { icon: 'la-envelope', label: contact.email, href: `mailto:${contact.email}` },
+  ...(socials.instagram ? [{ icon: 'la-instagram', label: 'Instagram', href: socials.instagram, external: true }] : []),
+  ...(socials.facebook ? [{ icon: 'la-facebook-f', label: 'Facebook', href: socials.facebook, external: true }] : []),
+];
+
+const services = [
+  { icon: 'la-laptop-solid', label: 'Webdesign' },
+  { icon: 'ti-pencil-alt', label: 'Grafisch design' },
+  { icon: 'la-ad-solid', label: 'Marketing' },
+  { icon: 'ti-server', label: 'Webhosting' },
+  { icon: 'ti-shopping-cart', label: 'Domeinnaam' },
+];
+
+const about = [
+  { icon: 'ti-location-arrow', label: 'Website laten maken in Essen', href: '/website-laten-maken-in-essen/' },
+  { icon: 'ti-location-arrow', label: 'Website laten maken in Kalmthout', href: '/website-laten-maken-in-kalmthout/' },
+  { icon: 'ti-money', label: 'Website laten maken met maandelijkse betaling', href: '/all-in/' },
+  { icon: 'la-lock-solid', label: 'Privacybeleid', href: '/privacy/' },
+];
 ---
 
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      <p class="site-footer__name">{site.name}</p>
-      {contact.address.street && (
-        <p>
-          {contact.address.street}<br />
-          {contact.address.postalCode} {contact.address.city}
-        </p>
-      )}
-      {contact.vat && <p>Btw: {contact.vat}</p>}
-    </div>
-
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      {contact.phone && <p><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>}
-      {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
-      {socialLinks.length > 0 && (
-        <ul class="site-footer__socials">
-          {socialLinks.map(([name, url]) => (
-            <li><a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a></li>
-          ))}
-        </ul>
-      )}
+<div class="footer-cta">
+  <div class="container">
+    <div class="footer-cta__box">
+      <h2>Ook een website laten maken?</h2>
+      <p>Ik sta steeds open voor een vrijblijvend gesprek. Samen bekijken we hoe ik u kan helpen uw online en offline aanwezigheid te verbeteren.</p>
+      <a class="btn btn--light" href="/contact/">Neem contact op</a>
     </div>
   </div>
+</div>
 
-  <div class="container site-footer__bottom">
-    <p>© {year} {site.name}</p>
-    <ul>
-      <li><a href="/privacy">Privacyverklaring</a></li>
-      {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
-      <li>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></li>
-    </ul>
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <a href="/" class="site-footer__logo" aria-label={`${site.name} – naar de homepage`}>
+        <Picture src={logos.light} formats={['avif', 'webp']} widths={[230, 460]} sizes="230px" alt={site.name} />
+      </a>
+      <div class="site-footer__about">
+        <p>
+          © {site.name} {year} | <a href={site.billieBranding} target="_blank" rel="noopener">Van naam veranderd! Je kan je website nog steeds laten maken bij Billie Branding</a>
+        </p>
+        <p>
+          {site.name} maakt websites en webshops voor kleine en middelgrote zelfstandigen, bedrijven, evenementen en verenigingen.
+          U kunt uw website laten maken per factuur of op <a href="/all-in/">maandelijkse afbetaling</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="site-footer__cols">
+      <div>
+        <h3>{contact.person}</h3>
+        <ul class="footer-list">
+          {contactLinks.map((l) => (
+            <li>
+              <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                <span class="footer-list__icon"><Icon name={l.icon} /></span>{l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Diensten</h3>
+        <ul class="footer-list">
+          {services.map((l) => (
+            <li>
+              <a href="/webdesign/"><span class="footer-list__icon"><Icon name={l.icon} /></span>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Over mij</h3>
+        <ul class="footer-list">
+          {about.map((l) => (
+            <li>
+              <a href={l.href}><span class="footer-list__icon"><Icon name={l.icon} /></span>{l.label}</a>
+            </li>
+          ))}
+          {site.analytics.ga4Id && (
+            <li>
+              <button type="button" data-cookie-settings><span class="footer-list__icon"><Icon name="la-cookie-bite-solid" /></span>Cookie-instellingen</button>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+
+    <a class="site-footer__partner" href="https://www.cloudways.com/en/" target="_blank" rel="noopener">
+      <Picture src={upload('2024/02/Silver-Partner-Horizontal.png')} formats={['avif', 'webp']} widths={[180, 360]} sizes="180px" alt="Cloudways Silver Agency Partner" />
+    </a>
   </div>
 </footer>
 
+<a href="#main" class="to-top" data-to-top aria-label="Terug naar boven"><Icon name="ti-angle-up" /></a>
+
+<script>
+  const toTop = document.querySelector<HTMLAnchorElement>('[data-to-top]');
+  const onScroll = () => toTop?.classList.toggle('is-visible', window.scrollY > 600);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toTop?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.querySelector<HTMLElement>('.skip-link')?.focus({ preventScroll: true });
+  });
+</script>
+
 <style>
-  .site-footer { background: var(--color-primary); color: var(--color-primary-contrast); padding-top: var(--space-xl); font-size: var(--text-s); }
-  .site-footer a, .site-footer button { color: inherit; }
-  .site-footer__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .site-footer__name { font-weight: 700; font-size: var(--text-m); }
-  .site-footer__socials { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
-  .site-footer__bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);
-    margin-top: var(--space-xl); padding-block: var(--space-m);
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  .footer-cta {
+    background: linear-gradient(to bottom, var(--color-bg) 50%, var(--color-footer) 50%);
+    padding-top: var(--space-section);
   }
-  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-footer__bottom button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+  .footer-cta__box {
+    display: grid; justify-items: center; gap: var(--space-m);
+    padding: var(--space-xl) var(--gutter);
+    border-radius: var(--radius-card);
+    background: linear-gradient(135deg, var(--color-dark-soft) 0%, var(--color-dark) 100%);
+    box-shadow: var(--shadow-card);
+    color: var(--color-primary-contrast);
+    text-align: center;
+  }
+  .footer-cta__box h2 { color: inherit; }
+  .footer-cta__box p { max-width: 36em; }
+  .footer-cta__box .btn { margin-top: var(--space-s); }
+
+  .site-footer {
+    background: var(--color-footer); color: var(--color-primary-contrast);
+    padding-block: var(--space-xl) var(--space-l);
+    font-size: var(--text-s);
+  }
+  .site-footer a, .site-footer button { color: inherit; }
+  .site-footer__top {
+    display: grid; grid-template-columns: 230px 1fr; gap: var(--space-l); align-items: center;
+    padding-bottom: var(--space-l);
+  }
+  .site-footer__logo { display: block; }
+  .site-footer__about p + p { margin-top: 0.25em; }
+  .site-footer__about a { text-decoration: none; }
+  .site-footer__about a:hover { text-decoration: underline; opacity: 1; }
+
+  .site-footer__cols { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: var(--space-l); }
+  .site-footer h3 {
+    color: inherit; font-size: var(--text-l); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-s);
+  }
+  .site-footer__partner { display: block; width: 180px; margin-top: var(--space-l); }
+  .footer-list { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .footer-list a, .footer-list button {
+    display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  }
+  .footer-list a:hover, .footer-list button:hover { opacity: 1; text-decoration: underline; text-underline-offset: 0.2em; }
+  .footer-list__icon {
+    display: inline-grid; place-items: center; flex: none;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    background: var(--color-bg); color: var(--color-primary); font-size: 0.85rem;
+  }
+
+  .to-top {
+    position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 40;
+    display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--color-dark); color: var(--color-primary-contrast); font-size: 1.3rem;
+    box-shadow: var(--shadow-m);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { opacity: 0.85; }
+
+  @media (max-width: 860px) {
+    .site-footer__top { grid-template-columns: 1fr; }
+    .site-footer__logo { width: 200px; }
+    .site-footer__cols { grid-template-columns: 1fr 1fr; }
+    .site-footer__cols > :last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .site-footer__cols { grid-template-columns: 1fr; }
+    .footer-cta__box { border-radius: var(--radius-l); }
+  }
 </style>

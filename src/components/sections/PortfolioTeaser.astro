@@ -1,0 +1,21 @@
+---
+/** "Een greep uit mijn portfolio": de drie nieuwste realisaties. */
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import PortfolioGrid from './PortfolioGrid.astro';
+
+const items = (await getCollection('realisaties')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+
+<section class="section">
+  <div class="container">
+    <h2 class="teaser__title">Een greep uit mijn portfolio</h2>
+    <PortfolioGrid items={items} columns={3} />
+    <p class="teaser__more"><a class="link-arrow" href="/realisaties/">Meer webdesign<Icon name="ti-arrow-right" /></a></p>
+  </div>
+</section>
+
+<style>
+  .teaser__title { margin-bottom: var(--space-l); }
+  .teaser__more { margin-top: var(--space-xl); }
+</style>

@@ -1,0 +1,50 @@
+---
+/** Prijstabel zoals op de oude all-in-pagina: titel, prijs, omschrijving, wat wel en niet inbegrepen is. */
+import Icon from '../Icon.astro';
+
+interface Props {
+  price: string;
+  name: string;
+  description: string;
+  included: string[];
+  excluded?: string[];
+  button: { label: string; href: string };
+  featured?: boolean;
+}
+
+const { price, name, description, included, excluded = [], button, featured = false } = Astro.props;
+---
+
+<article class:list={['pricing', { 'pricing--featured': featured }]}>
+  <header class="pricing__head">
+    <p class="pricing__price">{price}</p>
+    <h3 class="pricing__name">{name}</h3>
+    <p class="pricing__description">{description}</p>
+  </header>
+  <ul class="pricing__list">
+    {included.map((item) => <li><Icon name="ti-check" /><span>{item}</span></li>)}
+    {excluded.map((item) => <li class="is-excluded"><Icon name="ti-close" /><span><span class="sr-only">Niet inbegrepen: </span>{item}</span></li>)}
+  </ul>
+  <a class="btn btn--primary pricing__btn" href={button.href}>{button.label}</a>
+</article>
+
+<style>
+  .pricing {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--color-border); border-radius: var(--radius-m);
+    background: var(--color-bg); overflow: hidden;
+  }
+  .pricing--featured { transform: scale(1.05); box-shadow: var(--shadow-m); position: relative; z-index: 1; }
+  .pricing__head { padding: var(--space-m); background: var(--color-dark); color: var(--color-primary-contrast); text-align: center; }
+  .pricing__price { font-family: var(--font-heading); font-size: var(--text-l); font-weight: 600; }
+  .pricing__name { color: inherit; font-size: var(--text-xl); text-transform: lowercase; }
+  .pricing__description { margin-top: var(--space-xs); font-size: var(--text-s); opacity: 0.85; }
+  .pricing__list { list-style: none; padding: var(--space-m); display: grid; gap: 0.6rem; flex: 1; font-size: var(--text-s); }
+  .pricing__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: baseline; }
+  .pricing__list .icon { font-size: 0.8em; color: var(--color-heading); }
+  .pricing__list .is-excluded { color: var(--color-text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+  .pricing__list .is-excluded .icon { color: var(--color-text-muted); }
+  .pricing__btn { margin: 0 var(--space-m) var(--space-m); box-shadow: none; background: var(--color-dark); }
+
+  @media (max-width: 960px) { .pricing--featured { transform: none; } }
+</style>

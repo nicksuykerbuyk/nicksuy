@@ -1,0 +1,32 @@
+---
+/** Raster van twee kolommen: icoon bovenaan, daaronder (titel en) tekst. */
+import IconTile from '../IconTile.astro';
+
+interface Props {
+  items: { icon: string; title?: string; text: string }[];
+  /** Kopniveau van de titels */
+  heading?: 'h3' | 'h4';
+  columns?: 1 | 2;
+}
+const { items, heading = 'h3', columns = 2 } = Astro.props;
+const H = heading;
+---
+
+<ul class:list={['icon-grid', { 'icon-grid--single': columns === 1 }]}>
+  {items.map((item) => (
+    <li>
+      <IconTile name={item.icon} />
+      {item.title && <H class="icon-grid__title">{item.title}</H>}
+      <p set:html={item.text} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .icon-grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l) var(--space-m); margin-block: var(--space-s); }
+  .icon-grid--single { grid-template-columns: 1fr; gap: var(--space-m); }
+  .icon-grid li { display: grid; align-content: start; gap: var(--space-s); }
+  .icon-grid :global(.icon-tile) { margin-bottom: var(--space-xs); }
+  .icon-grid__title { font-size: var(--text-l); }
+  @media (max-width: 480px) { .icon-grid { grid-template-columns: 1fr; } }
+</style>

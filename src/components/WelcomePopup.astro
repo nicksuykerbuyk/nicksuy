@@ -1,0 +1,69 @@
+---
+/**
+ * Melding dat Nick Suy Webdesign nu Billie Branding is (zoals de Themify-popup op de oude site).
+ * Verschijnt één keer per bezoeker, nadat die wat naar beneden gescrold heeft.
+ */
+import { site } from '../site.config';
+import Icon from './Icon.astro';
+---
+
+<dialog class="welcome" data-welcome aria-labelledby="welcome-title">
+  <button type="button" class="welcome__close" data-welcome-close aria-label="Sluiten"><Icon name="ti-close" /></button>
+  <h2 id="welcome-title">{site.name} wordt<br />Billie Branding</h2>
+  <p>
+    Beste bezoeker, sinds vorig jaar is {site.name} omgevormd tot Billie Branding. Sofie en ik helpen je graag verder met een nieuwe website,
+    grafisch design of advertenties op maat.
+  </p>
+  <p class="welcome__actions">
+    <a class="btn btn--primary" href={site.billieBranding} target="_blank" rel="noopener">Bezoek website</a>
+    <a class="btn btn--outline" href={`${site.billieBranding}/contact/`} target="_blank" rel="noopener">Stuur een bericht</a>
+  </p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-welcome]');
+  const KEY = 'welkomstmelding-gezien';
+  const seen = () => {
+    try { return localStorage.getItem(KEY) === '1'; } catch { return true; }
+  };
+  const remember = () => {
+    try { localStorage.setItem(KEY, '1'); } catch {}
+  };
+
+  // Niet tonen aan geautomatiseerde browsers (de klikronde), wel aan elke echte bezoeker
+  if (dialog && !seen() && !navigator.webdriver) {
+    const onScroll = () => {
+      if (window.scrollY < 700 || document.querySelector('dialog[open]')) return;
+      window.removeEventListener('scroll', onScroll);
+      remember();
+      dialog.showModal();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  dialog?.querySelector('[data-welcome-close]')?.addEventListener('click', () => dialog.close());
+  // Klik naast de melding sluit ze
+  dialog?.addEventListener('click', (e) => e.target === dialog && dialog.close());
+</script>
+
+<style>
+  .welcome {
+    width: min(100% - 2 * var(--gutter), 600px);
+    padding: var(--space-xl) var(--space-l) var(--space-l);
+    border: 0; border-radius: var(--radius-m);
+    text-align: center; color: var(--color-text);
+    box-shadow: var(--shadow-m);
+  }
+  .welcome::backdrop { background: rgb(0 0 0 / 0.6); }
+  .welcome h2 { font-size: var(--text-xl); color: var(--color-primary); }
+  .welcome p { margin-top: var(--space-m); }
+  .welcome__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s); }
+  .welcome__actions .btn { padding: 0.7em 1.6em; box-shadow: none; }
+  .welcome__actions .btn--outline { border-color: var(--color-primary); color: var(--color-primary); }
+  .welcome__actions .btn--outline:hover { color: var(--color-primary-contrast); }
+  .welcome__close {
+    position: absolute; top: 1rem; right: 1rem;
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    border: 0; background: var(--color-text-muted); color: var(--color-primary-contrast); font-size: 0.8rem; cursor: pointer;
+  }
+  .welcome__close:hover { background: var(--color-dark); }
+</style>

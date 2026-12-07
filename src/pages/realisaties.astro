@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioGrid from '../components/sections/PortfolioGrid.astro';
+import { SEO } from '../data/seo';
+
+const items = (await getCollection('realisaties')).sort((a, b) => +b.data.date - +a.data.date);
+const recent = items.slice(0, 6);
+const older = items.slice(6);
+---
+
+<BaseLayout fullTitle={SEO.realisaties.title} description={SEO.realisaties.description}>
+  <section class="section intro">
+    <div class="container stack">
+      <h1>Realisaties van Nick Suy Webdesign</h1>
+      <h2 class="intro__sub">Onderstaande klanten hebben allemaal een professionele website laten maken</h2>
+      <div class="intro__text stack">
+        <p>
+          Bekijk enkele van onze recente projecten. Heb jij interesse om een website of webshop te laten bouwen? Of ben je op zoek naar
+          grafisch design? Aarzel niet om <a href="/contact/">contact</a> met ons op te nemen voor een vrijblijvende offerte!
+        </p>
+        <p>
+          Wij maken steeds alle websites op maat. Daarom plannen we steeds een gesprek in om uw noden en wensen in kaart te brengen. Op basis
+          hiervan kunnen we voor u een website bouwen die doet waarvoor hij gemaakt is.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio">
+    <div class="container">
+      <PortfolioGrid items={recent} columns={3} eager />
+      <div class="portfolio__older">
+        <PortfolioGrid items={older} columns={4} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section seo-text">
+    <div class="container prose">
+      <h2>Website laten maken door Nick Suy Webdesign?</h2>
+      <p>
+        Neem een kijkje tussen de afgeronde projecten van <strong>Nick Suy Webdesign</strong>, waar je een overzicht vindt van de uiteenlopende
+        projecten die wij met passie hebben afgerond. We zijn gevestigd in <strong>Essen, Antwerpen</strong>, en richten ons op het leveren
+        van eersteklas diensten aan kleine en middelgrote bedrijven en zelfstandigen. Wij bieden een breed scala aan diensten, waaronder
+        <strong>webdesign</strong>, <strong>servers</strong>, <strong>grafisch design</strong>, en <strong>website onderhoud</strong>.
+      </p>
+      <h3>Onze Expertise</h3>
+      <p>
+        Bij Nick Suy Webdesign begrijpen we dat een sterke online aanwezigheid essentieel is voor het succes van je bedrijf. Daarom werken we
+        samen met jou aan het creëren van een professionele en aantrekkelijke website die niet alleen mooi is, maar ook functioneel en
+        gebruiksvriendelijk. We zijn sterk in onder andere:
+      </p>
+      <ul>
+        <li>
+          <strong>Website maken</strong>: Of je nu een nieuwe website nodig hebt of je bestaande site wilt vernieuwen, wij bieden op maat
+          gemaakte oplossingen die aansluiten bij de doelstellingen van je bedrijf.
+        </li>
+        <li>
+          <strong>Webhosting</strong>: Betrouwbare en snelle hosting is cruciaal voor de goede werking van je website. Wij zorgen voor veilige
+          en stabiele webhosting zodat je website altijd bereikbaar is.
+        </li>
+        <li>
+          <strong>Grafisch design</strong>: Van logo’s tot brochures, wij zorgen ervoor dat al je ontwerpen en drukwerk professioneel en
+          aantrekkelijk zijn.
+        </li>
+        <li>
+          <strong>Website onderhoud</strong>: Het regelmatig bijwerken en onderhouden van je WordPress website is belangrijk om veiligheid en
+          prestaties te garanderen. Wij nemen deze taak graag van je over zodat jij je kunt concentreren op je core business.
+        </li>
+      </ul>
+      <h3>Waarom kiezen voor Nick Suy Webdesign?</h3>
+      <ul>
+        <li>
+          <strong>Persoonlijke aanpak</strong>: Wij geloven in een persoonlijke benadering waarbij we luisteren naar jouw wensen en ideeën. Zo
+          kunnen we oplossingen bieden die echt passen bij jouw bedrijf.
+        </li>
+        <li>
+          <strong>Ervaring en professionaliteit</strong>: Met jarenlange ervaring in de sector bieden we professionele en betrouwbare diensten
+          die je bedrijf helpen met wat nodig is.
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { padding-bottom: var(--space-l); }
+  .intro__sub { font-size: var(--text-l); }
+  .intro__text { max-width: 60rem; }
+  .portfolio__older { margin-top: var(--space-xl); }
+  .seo-text h2 { font-size: var(--text-xl); }
+</style>

@@ -1,0 +1,18 @@
+---
+/**
+ * Icoon uit src/data/icons.json: "ti-…" (Themify Icons) of "la-…" (Line Awesome),
+ * dezelfde sets als op de oude site. Kleur = currentColor, grootte = font-size.
+ */
+import icons from '../data/icons.json';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const svg = (icons as Record<string, string>)[name];
+if (!svg) throw new Error(`Icoon ontbreekt in src/data/icons.json: ${name}`);
+---
+
+<span class:list={['icon', className]} set:html={svg} />

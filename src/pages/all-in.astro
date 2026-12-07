@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import SplitIntro from '../components/sections/SplitIntro.astro';
+import FeatureCards from '../components/sections/FeatureCards.astro';
+import FeatureSplit from '../components/sections/FeatureSplit.astro';
+import IconGrid from '../components/sections/IconGrid.astro';
+import IconList from '../components/sections/IconList.astro';
+import PricingTable from '../components/sections/PricingTable.astro';
+import PortfolioTeaser from '../components/sections/PortfolioTeaser.astro';
+import { upload } from '../lib/images';
+import { SEO } from '../data/seo';
+
+const contact = { label: 'Contact opnemen', href: '/contact/' };
+---
+
+<BaseLayout fullTitle={SEO.allIn.title} description={SEO.allIn.description}>
+  <Hero
+    eyebrow="Website betalen per maand"
+    title="Website laten maken zonder instapkosten"
+    image={upload('2022/11/Een-responsieve-website-laten-maken-bij-Nick-Suy-Webdesign-1.png')}
+    imageAlt="Een responsieve website laten maken bij Nick Suy Webdesign"
+    button={{ label: 'Bekijk tarieven', href: '#prijzen' }}
+  >
+    <p>Wij maken voor u ook websites zonder opstartkosten, maar met een lage maandelijkse betaling. Ideaal voor starters en kleine bedrijven!</p>
+  </Hero>
+
+  <section class="section section--soft">
+    <div class="container container--narrow stack">
+      <h2>Website maandelijks betalen?</h2>
+      <p>
+        Als startende ondernemer of kleine zelfstandige is het laten bouwen van een nieuwe website vaak een grote kost. Daarom kan je bij ons
+        een nieuwe website laten maken voor een <strong>vast bedrag per maand</strong>. Het principe is all-inclusive: website, domeinnaam,
+        hosting, onderhoud en aanpassingen zitten in de prijs inbegrepen. Je hoeft dus <strong>nooit meer extra</strong> te betalen!
+      </p>
+      <p>
+        Wij bouwen op vertrouwen en een samenwerking op lange termijn. Je zal dus zien dat onze prijzen zeer laag zijn. Ben je ons toch beu? Je
+        kan al na 1 jaar de samenwerking stopzetten of je website afkopen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pricing-section" id="prijzen">
+    <div class="container">
+      <div class="pricing-grid">
+        <PricingTable
+          price="€99 / maand"
+          name="basis website"
+          description="Volledig uitgeruste website zonder uitbreidingen"
+          included={['Prachtige template website', 'Volledig responsief', 'SEO geoptimaliseerd', 'Professionele e-mailadressen']}
+          excluded={[
+            'Kleine aanpassingen',
+            'Uitbreidingen zoals webshop, boekingsysteem, nieuwsbrief, blog, …',
+            'WordPress begeleiding en uitleg',
+            'Volledige ondersteuning door grafisch designer',
+          ]}
+          button={contact}
+        />
+        <PricingTable
+          featured
+          price="€189 / maand"
+          name="premium website"
+          description="Website met uitbreiding zoals webshop, boeking, reserveringsformulier"
+          included={[
+            'Unieke en intuïtieve website',
+            'Volledig responsief',
+            'SEO geoptimaliseerd',
+            'Professionele e-mailadressen',
+            '60 min / maand aanpassingen',
+            'Eén uitbreiding zoals webshop, boekingsysteem, …',
+            'WordPress begeleiding en uitleg',
+          ]}
+          excluded={['Volledige ondersteuning door grafisch designer']}
+          button={contact}
+        />
+        <PricingTable
+          price="Op aanvraag"
+          name="All-in website"
+          description="Professionele website met verschillende uitbreidingen en grafisch design"
+          included={[
+            'Unieke en intuïtieve website',
+            'Volledig responsief',
+            'SEO optimalisatie en opvolging',
+            'Professionele e-mailadressen',
+            'Alle aanpassingen inbegrepen',
+            'Meerdere uitbreidingen zoals webshop, boekingsysteem, nieuwsbrief, blog, …',
+            'WordPress begeleiding en uitleg',
+            'Volledige ondersteuning door grafisch designer',
+          ]}
+          button={contact}
+        />
+      </div>
+      <h3 class="pricing-cta"><a href="/contact/">Neem contact met mij op voor een prijs op jouw maat!</a></h3>
+    </div>
+  </section>
+
+  <FeatureSplit
+    id="altijd-inbegrepen"
+    image={upload('2022/11/Creatieve-webdesign-voor-een-website-op-maat-bij-Nick-Suy-Webdesign.png')}
+    imageAlt="Creatieve webdesign voor een website op maat bij Nick Suy Webdesign"
+  >
+    <h2>Altijd inbegrepen</h2>
+    <IconList
+      items={[
+        { icon: 'la-server-solid', html: 'Domeinnamen en hosting zijn steeds inbegrepen. Maak je geen zorgen meer om de praktische kant.' },
+        { icon: 'la-infinity-solid', html: 'Maandelijks onderhoud en back-ups. Uw website blijft up-to-date en veilig.' },
+        { icon: 'la-shapes-solid', html: 'Naargelang uw keuze krijgt u een bepaalde hoeveelheid gratis aanpassingen.' },
+        { icon: 'la-lock-solid', html: 'Een beveiligde verbinding dankzij een inbegrepen SSL-certificaat.' },
+        { icon: 'la-ruler-combined-solid', html: 'Steeds een uniek design! Bij ons geen templates die telkens opnieuw gebruikt worden.' },
+      ]}
+    />
+  </FeatureSplit>
+
+  <FeatureSplit imageFirst image={upload('2022/11/Grafisch-Design-bij-Nick-Suy-Webdesign.png')} imageAlt="Grafisch design bij Nick Suy Webdesign">
+    <h2>Snel, responsief, en goed vindbaar</h2>
+    <IconGrid
+      items={[
+        { icon: 'la-fighter-jet-solid', title: 'Snelle website', text: 'Geoptimaliseerde software en een razendsnelle server geven je website een boost.' },
+        { icon: 'la-desktop-solid', title: 'Responsief', text: 'Elke website die wij bouwen is standaard perfect leesbaar op elk toestel.' },
+        { icon: 'la-grip-horizontal-solid', title: 'SEO', text: 'Naargelang uw wensen kunnen wij zeer ver gaan in het optimaliseren van de website voor zoekmachines.' },
+        { icon: 'ti-list', title: 'Zelf beheren', text: "In WordPress pas je eenvoudig zelf foto's en teksten aan. Of wij doen het gratis voor jou." },
+      ]}
+    />
+  </FeatureSplit>
+
+  <section class="section section--soft">
+    <div class="container">
+      <SplitIntro title="Waarom een website op afbetaling?">
+        <p>
+          U hangt niet meer vast aan hoge opstartkosten in combinatie met maandelijkse of jaarlijkse betalingen. U betaalt bij ons
+          <strong>één prijs per maand</strong>. Alles inbegrepen, geen addertjes onder het gras, geen instapkosten.
+        </p>
+      </SplitIntro>
+      <FeatureCards
+        cards={[
+          {
+            icon: 'la-sketch',
+            title: 'Persoonlijke aanpak',
+            text: 'Geen gladde verkopers met mooie praatjes. Ik kom persoonlijk bij u langs en hou gedurende het hele proces contact met u. Dat kan via e-mail, whatsapp, Instagram, postduif, … En we werken tot u tevreden bent.',
+            link: { label: 'Contact', href: '/contact/' },
+          },
+          {
+            icon: 'la-coffee-solid',
+            title: 'Vrijblijvende afspraak en offerte',
+            text: 'Met een koffietje erbij bespreken we uw noden en wensen. We bouwen uw website steeds op maat.',
+            link: { label: 'Contact', href: '/contact/' },
+          },
+          {
+            icon: 'la-euro-sign-solid',
+            title: 'Geen tijd verliezen aan betalingen',
+            text: 'Je hoeft nooit meer een factuur te betalen dankzij automatische betalingen en facturen.',
+            link: { label: 'Contact', href: '/contact/' },
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <PortfolioTeaser />
+</BaseLayout>
+
+<style>
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); align-items: stretch; }
+  .pricing-cta { margin-top: var(--space-xl); text-align: center; font-size: var(--text-l); }
+  .pricing-cta a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  @media (max-width: 960px) {
+    .pricing-grid { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; }
+  }
+</style>

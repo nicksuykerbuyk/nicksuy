@@ -1,0 +1,80 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('realisaties');
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+interface Props { item: CollectionEntry<'realisaties'> }
+const { item } = Astro.props;
+const { title, seoTitle, description, website, tags, rows, cover } = item.data;
+---
+
+<BaseLayout fullTitle={seoTitle} title={title} description={description} image={cover.src}>
+  <article>
+    <header class="section project-head">
+      <div class="container">
+        <h1>{title}</h1>
+        {website && <p class="project-link"><a href={website.url} target="_blank" rel="noopener">{website.label}</a></p>}
+      </div>
+    </header>
+
+    {rows.map((row, i) => (
+      <section class:list={['project-row', { 'project-row--image-first': row.imageFirst }]}>
+        <div class="container project-row__grid">
+          <div class="project-row__text">
+            {row.eyebrow && <p class="eyebrow eyebrow--caps">{row.eyebrow}</p>}
+            {row.title && <h2>{row.title}</h2>}
+            <div class="project-row__html stack" set:html={row.html} />
+          </div>
+          {row.image && (
+            website ? (
+              <a href={website.url} target="_blank" rel="noopener" class="project-row__image">
+                <Picture src={row.image} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(max-width: 860px) 100vw, 560px" alt={row.imageAlt ?? title} loading={i === 0 ? 'eager' : 'lazy'} />
+              </a>
+            ) : (
+              <div class="project-row__image">
+                <Picture src={row.image} formats={['avif', 'webp']} widths={[480, 760, 1100]} sizes="(max-width: 860px) 100vw, 560px" alt={row.imageAlt ?? title} loading={i === 0 ? 'eager' : 'lazy'} />
+              </div>
+            )
+          )}
+        </div>
+      </section>
+    ))}
+
+    <footer class="container project-foot">
+      {website && <p class="project-link"><a href={website.url} target="_blank" rel="noopener">{website.label}</a></p>}
+      {tags && <p class="project-tags">Tags: {tags}</p>}
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-head { padding-bottom: var(--space-l); }
+  .project-head h1 { font-size: var(--text-xxl); }
+  .project-link { margin-top: var(--space-l); }
+  .project-link a { color: var(--color-heading); }
+  .project-link a:hover { text-decoration: underline; opacity: 1; }
+
+  .project-row { padding-block: var(--space-xl); }
+  .project-row__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .project-row--image-first .project-row__image { order: -1; }
+  .project-row__text h2 { margin-top: var(--space-s); margin-bottom: var(--space-m); }
+  .project-row__image { display: block; }
+  .project-row__image :global(img) { width: 100%; height: auto; box-shadow: var(--shadow-photo); }
+  a.project-row__image:hover { opacity: 1; }
+  a.project-row__image:hover :global(img) { transform: translateY(-4px); }
+  .project-row__image :global(img) { transition: transform 0.3s; }
+
+  .project-foot { padding-block: var(--space-l) 0; }
+  .project-tags { margin-top: var(--space-s); font-size: var(--text-s); color: var(--color-text-muted); }
+
+  @media (max-width: 860px) {
+    .project-row { padding-block: var(--space-l); }
+    .project-row__grid { grid-template-columns: 1fr; gap: var(--space-l); }
+    .project-row--image-first .project-row__image { order: 0; }
+  }
+</style>
