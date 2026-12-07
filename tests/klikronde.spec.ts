@@ -102,13 +102,31 @@ test('interne links en ankers verwijzen naar iets dat bestaat', async ({ page, r
 });
 
 test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => {
-  for (const path of await sitePages(request)) {
+  const pages = await sitePages(request);
+  // Grote sites (veel realisaties) hebben meer tijd nodig: 30 s per pagina
+  test.setTimeout(Math.max(180_000, pages.length * 30_000));
+  const selector = 'header a, main a, footer a, header button, main button';
+  for (const path of pages) {
     await open(page, path);
-    // Ankerlinks naar dezelfde pagina en knoppen buiten formulieren/lightbox
-    const count = await page.locator('header a, main a, footer a, header button, main button').count();
-    for (let i = 0; i < count; i++) {
+    // Eerst in één keer bepalen welke elementen getest moeten worden; de pagina enkel
+    // opnieuw openen voor elementen die echt aangeklikt worden.
+    const candidates = await page.locator(selector).evaluateAll((nodes) =>
+      nodes.flatMap((n, i) => {
+        const a = n as HTMLAnchorElement;
+        const isButton = n.tagName === 'BUTTON';
+        const url = isButton ? null : new URL(a.href, location.href);
+        const samePageHash = !!url && url.origin === location.origin && url.pathname === location.pathname && url.hash.length > 1;
+        const skip =
+          !!n.closest('form, dialog, [data-gallery-item], .cookie-banner') ||
+          (isButton && (n as HTMLButtonElement).type === 'submit') ||
+          (isButton && n.closest('header') !== null && n.getAttribute('aria-controls') === 'site-nav') ||
+          n.classList.contains('skip-link') || /naar de inhoud/i.test(n.textContent ?? '');
+        return !skip && (isButton || samePageHash) ? [i] : [];
+      }),
+    );
+    for (const i of candidates) {
       await open(page, path);
-      const el = page.locator('header a, main a, footer a, header button, main button').nth(i);
+      const el = page.locator(selector).nth(i);
       const info = await el.evaluate((n) => {
         const a = n as HTMLAnchorElement;
         const isButton = n.tagName === 'BUTTON';
@@ -119,11 +137,7 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
           label: (n.textContent ?? '').trim().slice(0, 40) || n.getAttribute('aria-label') || n.tagName,
           isButton,
           samePageHash: !!url && url.origin === location.origin && url.pathname === location.pathname && url.hash.length > 1 ? url.hash.slice(1) : null,
-          skip:
-            !!n.closest('form, dialog, [data-gallery-item], .cookie-banner') ||
-            (isButton && (n as HTMLButtonElement).type === 'submit') ||
-            (isButton && n.closest('header') !== null && n.hasAttribute('aria-controls') && n.getAttribute('aria-controls') === 'site-nav') ||
-            n.classList.contains('skip-link') || /naar de inhoud/i.test(n.textContent ?? ''),
+          skip: false,
         };
       });
       if (info.skip || (!info.isButton && !info.samePageHash)) continue;
