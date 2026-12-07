@@ -1,0 +1,23 @@
+# Tijdelijk: haalt de oude WordPress-site op in de branch "scrape". Wordt na de overzet verwijderd.
+name: Oude site ophalen
+on:
+  push:
+    branches: [scrape]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/scrape-old-site.mjs
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add scrape
+          git commit -m "Oude site opgehaald" || echo "niets te committen"
+          git push
