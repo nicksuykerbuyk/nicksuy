@@ -41,15 +41,16 @@ const { eyebrow, title, image, imageAlt, button } = Astro.props;
     padding-block: var(--space-hero-top) var(--space-section);
     background: var(--gradient-hero);
   }
-  .hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--space-xl); align-items: center; }
   .hero__text { max-width: 40rem; }
-  .hero h1 { font-size: var(--text-hero); line-height: 1.15; margin-top: var(--space-s); }
+  .hero h1 { font-size: var(--text-hero); line-height: 1.15; margin-top: var(--space-s); text-wrap: pretty; }
   .hero__eyebrow { font-weight: 600; }
   .hero__intro { margin-top: var(--space-l); padding-right: var(--space-l); }
   .hero__intro :global(a) { color: var(--color-primary); text-decoration: none; }
   .hero__intro :global(a:hover) { text-decoration: underline; }
   .hero__actions { margin-top: var(--space-l); }
-  .hero__aside :global(.hero__image) { width: 100%; height: auto; }
+  /* De illustraties hebben een witte achtergrond: zo vallen ze weg tegen het verloop */
+  .hero__aside :global(.hero__image) { width: 100%; height: auto; mix-blend-mode: multiply; }
 
   @media (max-width: 860px) {
     .hero { padding-top: calc(var(--header-height) + var(--space-xl)); }

@@ -30,7 +30,7 @@ const { image, imageAlt, imageFirst = false, background = 'none', id } = Astro.p
   .feature__grid--image-first .feature__image { order: -1; }
   .feature__content > :global(h2) { margin-bottom: var(--space-m); }
   .feature__content > :global(p) { margin-bottom: var(--space-m); }
-  .feature__image { width: 100%; height: auto; }
+  .feature__image { width: 100%; height: auto; mix-blend-mode: multiply; }
 
   @media (max-width: 860px) {
     .feature__grid { grid-template-columns: 1fr; gap: var(--space-l); }

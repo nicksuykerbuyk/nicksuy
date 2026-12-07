@@ -43,7 +43,7 @@ h4 { font-size: var(--text-l); }
 p { text-wrap: pretty; }
 a { color: var(--color-primary); text-decoration: none; text-underline-offset: 0.15em; transition: color 0.2s, opacity 0.2s; }
 a:hover { opacity: 0.7; }
-p a, li a { text-decoration: underline; text-decoration-thickness: 1px; }
+p a:not(.btn):not(.link-arrow), .prose li a { text-decoration: underline; text-decoration-thickness: 1px; }
 strong { font-weight: 600; color: var(--color-heading); }
 
 /* Lopende tekst uit markdown of een CMS */
