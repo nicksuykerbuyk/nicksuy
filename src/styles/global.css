@@ -49,6 +49,7 @@ strong { font-weight: 600; color: var(--color-heading); }
 /* Lopende tekst uit markdown of een CMS */
 .prose > * + * { margin-top: 1em; }
 .prose h2, .prose h3 { margin-top: 1.6em; }
+.prose h2 { font-size: calc(var(--text-l) * 1.35); }
 .prose ul, .prose ol { padding-left: 1.25em; }
 .prose li + li { margin-top: 0.35em; }
 
