@@ -64,7 +64,8 @@ test('pagina\'s laden zonder fouten en zonder kapotte afbeeldingen', async ({ pa
       );
       expect(broken, `kapotte afbeeldingen op ${path}`).toEqual([]);
       expect(await page.locator('h1').count(), `${path} moet precies één h1 hebben`).toBe(1);
-      if (isLive) {
+      // De privacyverklaring staat bewust op noindex
+      if (isLive && path !== '/privacy/') {
         expect(await page.locator('meta[name="robots"][content*="noindex"]').count(), `${path} staat live op noindex`).toBe(0);
       }
       expect(errors, `JavaScript-fouten op ${path}`).toEqual([]);
