@@ -29,7 +29,7 @@ const props = Astro.props;
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Font cssVariable="--font-brand-body" preload />
+    <Font cssVariable="--font-brand-body" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-brand-heading" preload />
     <Seo {...props} />
     <slot name="head" />

@@ -67,19 +67,16 @@ export const site = {
     /** Afzender: het adres van de mailbox zelf (anders faalt SPF/DKIM). */
     from: { email: 'info@nicksuy.be', name: 'Nick Suy Webdesign' },
     smtp: {
-      /** TODO vóór livegang: mailserver van info@nicksuy.be */
-      host: 'mail.nicksuy.be',
+      /** MXroute (zelfde mailserver als in de MX-records van nicksuy.be) */
+      host: 'everest.mxrouting.net',
       /** 465 = TLS (aanbevolen), 587 = STARTTLS */
       port: 465,
       username: 'info@nicksuy.be',
       /** Naam van de mailprovider voor de privacyverklaring */
-      providerName: 'de mailprovider van nicksuy.be',
+      providerName: 'MXroute',
     },
-    /**
-     * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
-     * die altijd slaagt: vervangen door de echte sleutel vóór de livegang.
-     */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    /** Turnstile site key (publiek), widget "Nick Suy Webdesign" in Cloudflare. Het geheim staat als Secret TURNSTILE_SECRET_KEY. */
+    turnstileSiteKey: '0x4AAAAAAGl1DHbgjudY0k11',
   },
 
   /**

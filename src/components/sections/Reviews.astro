@@ -13,9 +13,7 @@ import Icon from '../Icon.astro';
     <ul class="reviews__list">
       {reviews.map((r) => (
         <li class="review">
-          <p class="review__stars" aria-label={`${r.stars} op 5 sterren`}>
-            {Array.from({ length: r.stars }, () => <span aria-hidden="true">★</span>)}
-          </p>
+          <p class="review__stars"><span role="img" aria-label={`${r.stars} op 5 sterren`}>{'★'.repeat(r.stars)}</span></p>
           <blockquote class="review__text">
             {r.text.split(/\n+/).map((line) => <p>{line}</p>)}
           </blockquote>
