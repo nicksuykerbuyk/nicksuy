@@ -10,7 +10,8 @@ const isLive = process.env.KLIKRONDE_LIVE === '1';
 
 /** Meldingen die niet van de site zelf komen (Turnstile in een testbrowser) */
 // Netwerkfouten worden apart getest (kapotte links en afbeeldingen)
-const ignoreConsole = (text: string) => /challenges\.cloudflare\.com|turnstile|Private Access Token|preloaded using link preload|^Failed to load resource/i.test(text);
+// Turnstile logt in geautomatiseerde browsers onzichtbare controleberichten (%c… font-size:0;color:transparent): geen fout van de site
+const ignoreConsole = (text: string) => /challenges\.cloudflare\.com|turnstile|Private Access Token|preloaded using link preload|^Failed to load resource|font-size:0;color:transparent/i.test(text);
 
 let pagesCache: string[] | undefined;
 async function sitePages(request: APIRequestContext): Promise<string[]> {
