@@ -7,8 +7,8 @@ export const site = {
   url: 'https://nicksuy.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://nicksuy.nick-c6f.workers.dev',
-  /** false zolang de site enkel op workers.dev staat: dan krijgt elke pagina noindex */
-  live: false,
+  /** false zolang de site enkel op workers.dev staat: dan krijgt elke pagina noindex (live sinds 8 december 2026) */
+  live: true,
   name: 'Nick Suy Webdesign',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description:

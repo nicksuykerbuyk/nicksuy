@@ -10,7 +10,7 @@ Zelfde pagina's, adressen, teksten, illustraties en ontwerp; enkel technische en
 - **Paginatitels en omschrijvingen:** `src/data/seo.ts` (overgenomen van Yoast).
 - **Google-reviews** op de contactpagina: `src/data/reviews.json` (vaste kopie van de Trustindex-widget).
 - **Favicon:** `public/favicon.png` en `public/apple-touch-icon.png` (gemaakt uit het mini-logo van de oude site).
-- **Nog te doen vóór de livegang:** mailserver in `site.form.smtp`, Secrets `SMTP_PASSWORD` en `TURNSTILE_SECRET_KEY`, echte Turnstile-sleutel, `live: true` en het domein bij `routes` in `wrangler.jsonc`.
+- **Live sinds 8 december 2026** op nicksuy.be (Custom Domain op de Worker; www stuurt door naar nicksuy.be). Mail via MXroute (`everest.mxrouting.net`), Secrets `SMTP_PASSWORD` en `TURNSTILE_SECRET_KEY` staan in Cloudflare. De oude WordPress-site staat nog als back-up op Wordify.
 
 ---
 
