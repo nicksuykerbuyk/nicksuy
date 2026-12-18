@@ -119,7 +119,7 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
         const url = isButton ? null : new URL(a.href, location.href);
         const samePageHash = !!url && url.origin === location.origin && url.pathname === location.pathname && url.hash.length > 1;
         const skip =
-          !!n.closest('form, dialog, [data-gallery-item], .cookie-banner') ||
+          !!n.closest('form, dialog, [data-gallery-item], [data-embed], .cookie-banner') ||
           (isButton && (n as HTMLButtonElement).type === 'submit') ||
           (isButton && n.closest('header') !== null && n.getAttribute('aria-controls') === 'site-nav') ||
           n.classList.contains('skip-link') || /naar de inhoud/i.test(n.textContent ?? '');
@@ -274,4 +274,24 @@ test('cookiebanner: keuze blijft bewaard', async ({ page }) => {
   await expect(banner).toBeHidden();
   await page.reload();
   await expect(banner).toBeHidden();
+});
+
+test('ingesloten inhoud laadt pas na een klik', async ({ page, request }) => {
+  let tested = false;
+  for (const path of await sitePages(request)) {
+    await open(page, path);
+    const embeds = page.locator('[data-embed]');
+    const count = await embeds.count();
+    for (let i = 0; i < count; i++) {
+      const embed = embeds.nth(i);
+      if (!(await makeReachable(page, embed.locator('[data-embed-load]')))) continue;
+      tested = true;
+      await test.step(`${path} → ingesloten inhoud ${i + 1}`, async () => {
+        expect(await embed.locator('iframe').count(), `iframe op ${path} laadt al vóór de klik`).toBe(0);
+        await embed.locator('[data-embed-load]').click();
+        await expect(embed.locator('iframe'), `ingesloten inhoud op ${path} laadt niet na de klik`).toHaveCount(1);
+      });
+    }
+  }
+  test.skip(!tested, 'geen ingesloten inhoud op deze site');
 });

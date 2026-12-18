@@ -8,8 +8,10 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../site.config';
+import ConsentSections from '../components/privacy/ConsentSections.astro';
+import { consentProcessors } from '../lib/consent';
 
-const { contact, form, analytics, privacy } = site;
+const { contact, form, privacy } = site;
 const address = contact.address.street
   ? `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`
   : '';
@@ -24,9 +26,7 @@ const processors = [
   ...(form.provider === 'brevo'
     ? [{ name: 'Brevo (Sendinblue SAS, Frankrijk)', purpose: 'doorsturen van berichten via het contactformulier', url: 'https://www.brevo.com/legal/privacypolicy/' }]
     : [{ name: form.smtp.providerName || 'onze e-mailprovider', purpose: 'ontvangen en bewaren van berichten via het contactformulier', url: '' }]),
-  ...(analytics.ga4Id
-    ? [{ name: 'Google Ireland Ltd. (Google Analytics)', purpose: 'anonieme bezoekersstatistieken, alleen na jouw toestemming', url: 'https://policies.google.com/privacy' }]
-    : []),
+  ...consentProcessors,
   ...privacy.extraProcessors,
 ];
 ---
@@ -74,16 +74,7 @@ const processors = [
         (gerechtvaardigd belang).
       </p>
 
-      <h2>Cookies</h2>
-      {analytics.ga4Id ? (
-        <p>
-          We gebruiken alleen analytische cookies van Google Analytics, en pas nadat je daar toestemming voor gaf.
-          Daarmee zien we hoe bezoekers de website gebruiken, zonder dat we je persoonlijk kunnen identificeren.
-          Je kunt je keuze altijd wijzigen via “Cookie-instellingen” onderaan elke pagina.
-        </p>
-      ) : (
-        <p>Deze website gebruikt geen tracking- of marketingcookies.</p>
-      )}
+      <ConsentSections />
 
       <h2>Met wie delen we je gegevens?</h2>
       <p>We verkopen je gegevens nooit. We schakelen alleen deze dienstverleners (verwerkers) in:</p>

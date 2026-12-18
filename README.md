@@ -58,9 +58,20 @@ Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-
 
 Het formulier slaat niets op: de gegevens gaan alleen door naar de mailbox.
 
-## Externe inhoud insluiten
+## GDPR: cookies en privacy (vervangt Complianz)
 
-De Content-Security-Policy in `public/_headers` laat alleen de eigen site, Turnstile en Google Analytics toe. Sluit een klant iets anders in (Google Maps, YouTube, Calendly, …), voeg dat domein dan toe aan de juiste regel (`frame-src`, `script-src`, `img-src`) en zet de dienst bij `privacy.extraProcessors`.
+Standaard heeft een site **geen cookiebanner nodig**: Cloudflare Web Analytics werkt zonder cookies, lettertypes staan op de site zelf en er laadt niets van Google of Meta. De privacyverklaring (`/privacy`) bouwt zichzelf op uit `site.config.ts`.
+
+- **Cookiebanner** (`CookieBanner.astro`): verschijnt alleen als `analytics.ga4Id` of `analytics.metaPixelId` ingevuld is. Volgt de cookie-checklist van de GBA: niets laden vóór toestemming, "Weigeren" en "Aanvaarden" even opvallend op dezelfde laag, keuze te wijzigen via "Cookie-instellingen" in de footer, na 6 maanden opnieuw vragen.
+- **YouTube, Google Maps, … insluiten:** altijd via `<Embed>` (laadt pas na een klik, dus geen banner nodig):
+  ```astro
+  <Embed type="youtube" id="VIDEO_ID" title="Rondleiding in de zaak" />
+  <Embed type="maps" src="https://www.google.com/maps/embed?pb=…" title="Kaart naar de zaak" />
+  ```
+  Daarna het domein toevoegen aan `frame-src` in `public/_headers` (YouTube: `https://www.youtube-nocookie.com`, Maps: `https://www.google.com`) en `'youtube'` / `'maps'` in `privacy.embeds` zetten.
+- **Andere diensten** (Calendly, een boekingstool, …): `<Embed type="iframe" provider="Calendly" …>`, domein in de CSP en de dienst bij `privacy.extraProcessors`.
+
+De Content-Security-Policy in `public/_headers` laat alleen de eigen site, Cloudflare (Web Analytics, Turnstile) en Google Analytics toe.
 
 ## Checklist voor de livegang
 

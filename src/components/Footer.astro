@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
 import { logos } from '../lib/logos';
 import Icon from './Icon.astro';
 import { upload } from '../lib/images';
@@ -89,7 +90,7 @@ const about = [
               <a href={l.href}><span class="footer-list__icon"><Icon name={l.icon} /></span>{l.label}</a>
             </li>
           ))}
-          {site.analytics.ga4Id && (
+          {needsConsent && (
             <li>
               <button type="button" data-cookie-settings><span class="footer-list__icon"><Icon name="la-cookie-bite-solid" /></span>Cookie-instellingen</button>
             </li>

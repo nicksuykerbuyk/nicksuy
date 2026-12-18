@@ -12,7 +12,8 @@ Dit is de Astro-starter van Billie Branding (of een klantsite die ervan afgeleid
 - Favicon: `public/favicon.svg` per klant aanpassen en daarna `npm run icons` (maakt het iPhone-icoon `apple-touch-icon.png`).
 - Lettertypes alleen via de Fonts API in `astro.config.mjs` (Astro host ze zelf). Nooit een `<link>` naar Google Fonts of een ander extern CDN (GDPR).
 - Foto's in `src/assets/` en tonen met `<Picture formats={['avif', 'webp']}>` uit `astro:assets` (kleinste bestanden), altijd met een zinvolle `alt`. Originelen vooraf verkleinen tot max. ± 2400 px.
-- Iets extern ingesloten (Maps, YouTube, …)? Domein toevoegen aan de CSP in `public/_headers` én aan `privacy.extraProcessors`.
+- Iets extern ingesloten (Maps, YouTube, …)? Altijd via `<Embed>` (laadt pas na een klik), domein toevoegen aan `frame-src` in `public/_headers` en `privacy.embeds` (of `privacy.extraProcessors`) aanvullen. Nooit een losse `<iframe>` of extern script die meteen laadt.
+- Trackers (GA4, Meta-pixel) alleen via `site.analytics`: dan verschijnt de cookiebanner en laden ze pas na toestemming. Geen trackers = geen banner.
 - Bij een overzet van een bestaande site: alle oude URL's doorverwijzen in `public/_redirects`.
 - Herhalende inhoud via de collecties in `src/content.config.ts`; eenmalige pagina's vrij in `src/pages/`.
 
